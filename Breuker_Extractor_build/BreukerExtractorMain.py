@@ -282,7 +282,7 @@ def main():
         elif batchvalue.lower() == "true":
             print("Running Batch Mode")
 
-            breukerExtrac_batchfile = filedialog.askopenfilename(title = "Open Breuker batch mode file", filetypes=[('CSV File', '.csv')])
+            breukerExtrac_batchfile = filedialog.askopenfilename(title = "Open Bruker batch mode file", filetypes=[('CSV File', '.csv')])
 
             paramls = list(batchfile_parser(breukerExtrac_batchfile))
 
