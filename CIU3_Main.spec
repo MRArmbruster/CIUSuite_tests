@@ -1,25 +1,30 @@
 # -*- mode: python -*-
-# ('CIU2_param_info.csv', '.')
 
+import os
+import sklearn
+import PyQt5
 
 block_cipher = None
 
-b = [
-    ('C:\\Users\\caror\\AppData\\Roaming\\Python\\Python312\\site-packages\\sklearn\\.libs\\vcomp140.dll', '.\\sklearn\\.libs')
-    ]
-	
+sklearn_dll = os.path.join(os.path.dirname(sklearn.__file__),
+                           ".libs", "vcomp140.dll")
+qt_bin = os.path.join(os.path.dirname(PyQt5.__file__), "Qt5", "bin")
+
+b = [(sklearn_dll, os.path.join("sklearn", ".libs"))]
+
 resource_files = [
-('UI/*', '.png'),
-('UI/*', 'UI'),
-('tooltips.txt', '.'),
-('C:\\Users\\caror\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyQt5\\Qt5\\bin\\*','PyQt5\\Qt5\\bin')]
+    ('UI/*', '.png'),
+    ('UI/*', 'UI'),
+    ('tooltips.txt', '.'),
+    (os.path.join(qt_bin, '*'), os.path.join('PyQt5', 'Qt5', 'bin'))
+]
 
 a = Analysis(['CIU2_Main.py'],
-             pathex=['C:\\Users\\caror\\Documents\\CIUSuite3', 'C:\\Users\\caror\\AppData\\Roaming\\Python\\Python312\\site-packages\\PyQt5\\Qt5\bin'],
+             pathex=[os.path.abspath('.'), qt_bin],
              binaries=b,
              datas=resource_files,
              hiddenimports=[],
-             hookspath=['.\\extra_hooks'],
+             hookspath=['./extra_hooks'],
              runtime_hooks=[],
              excludes=[],
              win_no_prefer_redirects=False,
@@ -43,5 +48,3 @@ coll = COLLECT(exe,
                strip=False,
                upx=True,
                name='CIU3_Main')
-			   
-
