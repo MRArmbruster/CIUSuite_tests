@@ -1488,7 +1488,7 @@ class CIUSuite2(object):
                 #                 self.load_raw_files(raw_files)
                 #             else:
                 #                 logger.error('No raw files found! Check the chosen save directory')
-            elif vendor_type == 'Breuker':
+            elif vendor_type == 'Bruker':
                 # Simply launch the bundled tdfExtract executable for Bruker raw
                 # data extraction. Users can run the standalone extractor and
                 # load the resulting _raw.csv files separately.
