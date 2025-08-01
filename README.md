@@ -11,10 +11,5 @@ CIUSuite3 accepts raw data formats from Waters, Agilent and Bruker instruments. 
 The latest version (in executable file format) of CIUSuite3 can be found at: https://github.com/RuotoloLab/CIUSuite3/releases
 CIUSuite3 source code can be downloaded at: https://github.com/RuotoloLab/CIUSuite3
 
-## Bruker Extractor: Less conventional experiments
-
-If Bruker users are performing less conventional CIU experiments and need to access to more parameters (e.g. special presure compensation values besides global), it is recommended to use the standalone extractor [tdfExtract](https://github.com/MRArmbruster/tdfExtract/releases/tag/v2.1.0)
-The extractor in CIUSuite saves _raw.csv files inside each selected .d folder.
-
 ## Manual
 After instalation, the manual can be found at: C:\Program Files (x86)\CIUSuite3
