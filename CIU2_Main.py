@@ -1489,11 +1489,16 @@ class CIUSuite2(object):
                 #             else:
                 #                 logger.error('No raw files found! Check the chosen save directory')
             elif vendor_type == 'Breuker':
-                breukerimport_app = Raw_Data_Import.BreukerImportTypeUI(hard_breukerimport_ui, hard_breukerextractormain_path)
-                returncode = breukerimport_app.run()
-
-                if returncode:
-                    self.progress_done()
+                # Simply launch the bundled tdfExtract executable for Bruker raw
+                # data extraction. Users can run the standalone extractor and
+                # load the resulting _raw.csv files separately.
+                subprocess.Popen([hard_breukerextractormain_path])
+                messagebox.showinfo(
+                    'tdfExtract launched',
+                    'The Bruker extractor has been opened in a new window. '
+                    'Use it to create _raw.csv files and then load them using '
+                    '"Load Raw Files".'
+                )
             else:
                 logger.error('Invalid vendor, no files loaded')
 
