@@ -12,7 +12,8 @@ The latest version (in executable file format) of CIUSuite3 can be found at: htt
 CIUSuite3 source code can be downloaded at: https://github.com/RuotoloLab/CIUSuite3
 
 ## Breuker Extractor: Less conventional experiments
-If Breuker users are performing less conventional CIU experiments and need to access to more parameters (e.g. special presure compensation values besides global), it is recommended to use the standalone extractor [tdfExtract](https://github.com/MRArmbruster/tdfExtract/releases/tag/v1.0.0)
+If Breuker users are performing less conventional CIU experiments and need to access to more parameters (e.g. special presure compensation values besides global), it is recommended to use the standalone extractor [tdfExtract](https://github.com/MRArmbruster/tdfExtract/releases/tag/v2.1.0).
+Clicking the Breuker raw data extraction button in CIUSuite simply opens this extractor. Use it to generate `_raw.csv` files inside each selected `.d` folder and then load those files with **Load Raw Files**.
 
 ## Manual
 After instalation, the manual can be found at: C:\Program Files (x86)\CIUSuite3
