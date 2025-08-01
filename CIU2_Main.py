@@ -1496,8 +1496,8 @@ class CIUSuite2(object):
                 messagebox.showinfo(
                     'tdfExtract launched',
                     'The Bruker extractor has been opened in a new window. '
-                    'Use it to create _raw.csv files and then load them using '
-                    '"Load Raw Files".'
+                    'Use it to generate "_raw.csv" files from raw data - then load the csv files '
+                    'within CIUSuite.'
                 )
             else:
                 logger.error('Invalid vendor, no files loaded')
