@@ -1,0 +1,50 @@
+# -*- mode: python -*-
+
+import os
+import sklearn
+import PyQt5
+
+block_cipher = None
+
+sklearn_dll = os.path.join(os.path.dirname(sklearn.__file__),
+                           ".libs", "vcomp140.dll")
+qt_bin = os.path.join(os.path.dirname(PyQt5.__file__), "Qt5", "bin")
+
+b = [(sklearn_dll, os.path.join("sklearn", ".libs"))]
+
+resource_files = [
+    ('UI/*', '.png'),
+    ('UI/*', 'UI'),
+    ('tooltips.txt', '.'),
+    (os.path.join(qt_bin, '*'), os.path.join('PyQt5', 'Qt5', 'bin'))
+]
+
+a = Analysis(['CIU2_Main.py'],
+             pathex=[os.path.abspath('.'), qt_bin],
+             binaries=b,
+             datas=resource_files,
+             hiddenimports=[],
+             hookspath=['./extra_hooks'],
+             runtime_hooks=[],
+             excludes=[],
+             win_no_prefer_redirects=False,
+             win_private_assemblies=False,
+             cipher=block_cipher)
+pyz = PYZ(a.pure, a.zipped_data,
+             cipher=block_cipher)
+exe = EXE(pyz,
+          a.scripts,
+          exclude_binaries=True,
+          name='CIU2_Main',
+          debug=False,
+          strip=False,
+          upx=True,
+          icon='CIUSuite2_win10.ico',
+          console=True)
+coll = COLLECT(exe,
+               a.binaries,
+               a.zipfiles,
+               a.datas,
+               strip=False,
+               upx=True,
+               name='CIU3_Main')
