@@ -8,9 +8,13 @@ block_cipher = None
 
 sklearn_dll = os.path.join(os.path.dirname(sklearn.__file__),
                            ".libs", "vcomp140.dll")
+msvcp_dll = os.path.join(os.environ['SystemRoot'], 'System32', 'msvcp140.dll')
 qt_bin = os.path.join(os.path.dirname(PyQt5.__file__), "Qt5", "bin")
 
-b = [(sklearn_dll, os.path.join("sklearn", ".libs"))]
+b = [
+    (sklearn_dll, os.path.join("sklearn", ".libs")),
+    (msvcp_dll, '')
+]
 
 resource_files = [
     ('UI/*', '.png'),
