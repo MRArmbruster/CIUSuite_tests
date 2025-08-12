@@ -7,8 +7,9 @@ import sklearn.utils._repr_html
 
 block_cipher = None
 
-sklearn_dll = os.path.join(os.path.dirname(sklearn.__file__),
-                           ".libs", "vcomp140.dll")
+sklearn_dll = os.path.join(
+    os.path.dirname(sklearn.__file__), ".libs", "vcomp140.dll"
+)
 
 system_root = os.environ.get('SystemRoot')
 msvcp_dll = (
@@ -28,10 +29,9 @@ estimator_js = os.path.join(
     os.path.dirname(sklearn.utils._repr_html.__file__), "estimator.js"
 )
 
-
-b = [
-    (sklearn_dll, os.path.join("sklearn", ".libs"))
-]
+b = []
+if os.path.exists(sklearn_dll):
+    b.append((sklearn_dll, os.path.join("sklearn", ".libs")))
 if msvcp_dll and os.path.exists(msvcp_dll):
     b.append((msvcp_dll, '.'))
 
@@ -39,13 +39,23 @@ resource_files = [
     ('UI/*', '.png'),
     ('UI/*', 'UI'),
     ('tooltips.txt', '.'),
-    (os.path.join(qt_bin, '*'), os.path.join('PyQt5', 'Qt5', 'bin')),
-
-    (estimator_css, os.path.join('sklearn', 'utils', '_repr_html')),
-    (params_css, os.path.join('sklearn', 'utils', '_repr_html')),
-    (estimator_js, os.path.join('sklearn', 'utils', '_repr_html')),
-
 ]
+if os.path.exists(qt_bin):
+    resource_files.append(
+        (os.path.join(qt_bin, '*'), os.path.join('PyQt5', 'Qt5', 'bin'))
+    )
+resource_files.extend(
+    [
+        (estimator_css, os.path.join('sklearn', 'utils', '_repr_html')),
+        (params_css, os.path.join('sklearn', 'utils', '_repr_html')),
+        (estimator_js, os.path.join('sklearn', 'utils', '_repr_html')),
+        (os.path.join('Agilent_Extractor', '*'), 'Agilent_Extractor'),
+        (
+            os.path.join('Breuker_Extractor', 'omni', 'tdfExtract_v2.1.exe'),
+            os.path.join('Breuker_Extractor', 'omni'),
+        ),
+    ]
+)
 
 a = Analysis(['CIU2_Main.py'],
              pathex=[os.path.abspath('.'), qt_bin],
