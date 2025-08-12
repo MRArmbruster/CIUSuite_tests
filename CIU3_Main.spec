@@ -50,7 +50,7 @@ exe = EXE(pyz,
           debug=False,
           strip=False,
           upx=True,
-          icon='CIUSuite2_win10.ico',
+          icon='CIUSuite3_win10.ico',
           console=True)
 coll = COLLECT(exe,
                a.binaries,
