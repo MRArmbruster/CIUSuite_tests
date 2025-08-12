@@ -3,6 +3,7 @@
 import os
 import sklearn
 import PyQt5
+import sklearn.utils._repr_html
 
 block_cipher = None
 
@@ -16,6 +17,15 @@ msvcp_dll = (
     else None
 )
 qt_bin = os.path.join(os.path.dirname(PyQt5.__file__), "Qt5", "bin")
+estimator_css = os.path.join(
+    os.path.dirname(sklearn.utils._repr_html.__file__), "estimator.css"
+)
+params_css = os.path.join(
+    os.path.dirname(sklearn.utils._repr_html.__file__), "params.css"
+)
+estimator_js = os.path.join(
+    os.path.dirname(sklearn.utils._repr_html.__file__), "estimator.js"
+)
 
 b = [
     (sklearn_dll, os.path.join("sklearn", ".libs"))
@@ -27,7 +37,10 @@ resource_files = [
     ('UI/*', '.png'),
     ('UI/*', 'UI'),
     ('tooltips.txt', '.'),
-    (os.path.join(qt_bin, '*'), os.path.join('PyQt5', 'Qt5', 'bin'))
+    (os.path.join(qt_bin, '*'), os.path.join('PyQt5', 'Qt5', 'bin')),
+    (estimator_css, os.path.join('sklearn', 'utils', '_repr_html')),
+    (params_css, os.path.join('sklearn', 'utils', '_repr_html')),
+    (estimator_js, os.path.join('sklearn', 'utils', '_repr_html')),
 ]
 
 a = Analysis(['CIU2_Main.py'],
