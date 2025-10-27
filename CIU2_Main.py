@@ -21,6 +21,9 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 import sys
 import os
+import matplotlib
+matplotlib.use('Agg')
+matplotlib.rcParams.update({'figure.autolayout': True})
 # Load resource file paths, supporting both live code and code bundled by PyInstaller
 if getattr(sys, 'frozen', False):
     root_dir = sys._MEIPASS
@@ -61,10 +64,6 @@ from Signal_Cutoff import signal_cutoff_main
 from peakpicking_mz import peakpicking_main
 from SIU_CV_Correction import CV_correction_main
 from DTIM_CCS_calibration import DTIM_CCS_calibration_main
-
-import matplotlib
-matplotlib.rcParams.update({'figure.autolayout': True})
-matplotlib.use('Agg')
 
 
 hard_params_file = os.path.join(program_data_dir, 'CIU3_param_info.csv')
